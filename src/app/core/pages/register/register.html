@@ -1,0 +1,99 @@
+<section class="registerForm py-20 md:py-32">
+  <div class="container">
+    <div class="heading">
+      <h1 class="max-w-[26rem] mx-auto text-2xl font-bold">Create Account</h1>
+    </div>
+
+    <form class="max-w-[26rem] mx-auto mt-8" [formGroup]="registerForm">
+      <div class="mb-8">
+        @let firstNameControl = registerForm.get('firstName');
+
+        <input type="email" formControlName="firstName" class="block w-full p-3.5 text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 text-base outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s]" [class.invalidInput]="firstNameControl?.errors && (firstNameControl?.touched || firstNameControl?.dirty)" placeholder="First Name">
+
+        @if (firstNameControl?.errors && (firstNameControl?.touched || firstNameControl?.dirty)) {
+          <div class="mt-4 text-red-600" role="alert">
+            <p class="">Your first name is required</p>
+          </div>
+        }
+      </div>
+
+      <div class="mb-8">
+        @let lastNameControl = registerForm.get('lastName');
+
+        <input type="email" formControlName="lastName" class="block w-full p-3.5 text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 text-base outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s]" [class.invalidInput]="lastNameControl?.errors && (lastNameControl?.touched || lastNameControl?.dirty)" placeholder="Last Name">
+
+        @if (lastNameControl?.errors && (lastNameControl?.touched || lastNameControl?.dirty)) {
+          <div class="mt-4 text-red-600" role="alert">
+            <p class="">Your last name is required</p>
+          </div>
+        }
+      </div>
+
+      <div class="mb-8">
+        @let userNameControl = registerForm.get('userName');
+
+        <input type="email" formControlName="userName" class="block w-full p-3.5 text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 text-base outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s]" [class.invalidInput]="userNameControl?.errors && (userNameControl?.touched || userNameControl?.dirty)" placeholder="User Name">
+
+        @if (userNameControl?.errors && (userNameControl?.touched || userNameControl?.dirty)) {
+          <div class="mt-4 text-red-600" role="alert">
+            <p class="">Your user name is required</p>
+          </div>
+        }
+      </div>
+
+      <div class="mb-8">
+        @let emailControl = registerForm.get('email');
+
+        <input type="email" formControlName="email" class="block w-full p-3.5 text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 text-base outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s]" [class.invalidInput]="emailControl?.errors && (emailControl?.touched || emailControl?.dirty)" placeholder="Email">
+
+        @if (emailControl?.errors && (emailControl?.touched || emailControl?.dirty)) {
+          <div class="mt-4 text-red-600" role="alert">
+            <p class="">Your email is required</p>
+          </div>
+        }
+      </div>
+
+      <div class="mb-8">
+        @let passwordControl = registerForm.get('password');
+
+        <div class="relative">
+          <input [type]="showPassword() ? 'text' : 'password'" formControlName="password" class="block w-full p-3.5 pe-12 text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 text-base outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s]" [class.invalidInput]="passwordControl?.errors && (passwordControl?.touched || passwordControl?.dirty)" placeholder="Password">
+
+          <span (click)="showPassword.set(!showPassword())" class="text-gray-400 absolute top-[50%] translate-y-[-50%] right-4"><i [class]="showPassword() ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i></span>
+        </div>
+
+        @if (passwordControl?.errors && (passwordControl?.touched || passwordControl?.dirty)) {
+          <div class="mt-4 text-red-600" role="alert">
+            <p class="">Your password is required</p>
+          </div>
+        }
+      </div>
+
+      <div class="mb-8">
+        @let confirmPasswordControl = registerForm.get('confirmPassword');
+
+        <div class="relative">
+          <input [type]="showConfirmPassword() ? 'text' : 'password'" formControlName="confirmPassword" class="block w-full p-3.5 pe-12 text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 text-base outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s]" [class.invalidInput]="passwordControl?.errors && (passwordControl?.touched || passwordControl?.dirty)" placeholder="Confirm Password">
+
+          <span (click)="showConfirmPassword.set(!showConfirmPassword())" class="text-gray-400 absolute top-[50%] translate-y-[-50%] right-4"><i [class]="showConfirmPassword() ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i></span>
+        </div>
+
+        @if (confirmPasswordControl?.errors && (confirmPasswordControl?.touched || confirmPasswordControl?.dirty)) {
+          <div class="mt-4 text-red-600" role="alert">
+            <p class="">Your password is required</p>
+          </div>
+        }
+      </div>
+
+      <button class="text-white bg-[var(--main-color)] hover:bg-blue-700 transition-all duration-[0.3s] rounded-2xl text- w-full py-4 drop-shadow-lg">Create Account</button>
+
+      <div class="mt-8">
+        <p class="text-center">
+          Already have an account?
+
+          <a routerLink="/login" class="font-medium text-[var(--main-color)]  hover:text-blue-700 transition-all duration-[0.3s]"> Login</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</section>

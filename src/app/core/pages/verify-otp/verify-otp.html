@@ -1,0 +1,54 @@
+<section class="verifyForm py-20 md:py-32">
+  <div class="container">
+    <div class="heading relative">
+      <a routerLink="/forgotPassword" class="text-[var(--main-color)] font-bold hover:text-blue-700 transition-all duration-[0.3s] border-2 rounded-xl p-2 absolute top-[-90%] left-[18%]"><i class="fa-solid fa-arrow-left"></i></a>
+
+      <h1 class="max-w-[26rem] mx-auto text-2xl font-bold ">Verify OTP</h1>
+
+      <p class="max-w-[26rem] mx-auto text-gray-500 mt-4">Please enter the 6-digits code we have sent to:</p>
+      <p class="max-w-[26rem] mx-auto text-gray-500">user@example.com. <span class="text-[var(--main-color)] cursor-pointer">Edit</span></p>
+    </div>
+
+    <form class="max-w-[26rem] mx-auto mt-8" >
+      <div class="flex justify-center mb-2 space-x-2 rtl:space-x-reverse">
+          <div>
+              <label for="code-1" class="sr-only">First code</label>
+              <input type="text" maxlength="1" data-focus-input-init data-focus-input-next="code-2" id="code-1" class="block w-10 h-10 py-3 text-sm font-extrabold text-center text-gray-900 border border-gray-300 outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s] rounded-lg" required />
+          </div>
+          <div>
+              <label for="code-2" class="sr-only">Second code</label>
+              <input type="text" maxlength="1" data-focus-input-init data-focus-input-prev="code-1" data-focus-input-next="code-3" id="code-2" class="block w-10 h-10 py-3 text-sm font-extrabold text-center text-gray-900 border border-gray-300 outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s] rounded-lg" required />
+          </div>
+          <div>
+              <label for="code-3" class="sr-only">Third code</label>
+              <input type="text" maxlength="1" data-focus-input-init data-focus-input-prev="code-2" data-focus-input-next="code-4" id="code-3" class="block w-10 h-10 py-3 text-sm font-extrabold text-center text-gray-900 border border-gray-300 outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s] rounded-lg" required />
+          </div>
+          <div>
+              <label for="code-4" class="sr-only">Fourth code</label>
+              <input type="text" maxlength="1" data-focus-input-init data-focus-input-prev="code-3" data-focus-input-next="code-5" id="code-4" class="block w-10 h-10 py-3 text-sm font-extrabold text-center text-gray-900 border border-gray-300 outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s] rounded-lg" required />
+          </div>
+          <div>
+              <label for="code-5" class="sr-only">Fifth code</label>
+              <input type="text" maxlength="1" data-focus-input-init data-focus-input-prev="code-4" data-focus-input-next="code-6" id="code-5" class="block w-10 h-10 py-3 text-sm font-extrabold text-center text-gray-900 border border-gray-300 outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s] rounded-lg" required />
+          </div>
+          <div>
+              <label for="code-6" class="sr-only">Sixth code</label>
+              <input type="text" maxlength="1" data-focus-input-init data-focus-input-prev="code-5" id="code-6" class="block w-10 h-10 py-3 text-sm font-extrabold text-center text-gray-900 border border-gray-300 outline-none focus:border-[var(--main-color)] transition-all duration-[0.3s] rounded-lg" required />
+          </div>
+      </div>
+
+      <p id="timer" class="my-8 text-center text-sm text-gray-500">You can request another code in: 60s</p>
+
+      <button class="text-white bg-[var(--main-color)] hover:bg-blue-700 transition-all duration-[0.3s] rounded-2xl text- w-full py-4 drop-shadow-lg">Verify Code</button>
+
+      <div class="mt-8">
+        <p class="text-center">
+          Don’t have an account?
+
+          <a routerLink="/register" class="font-medium text-[var(--main-color)]  hover:text-blue-700 transition-all duration-[0.3s]"> Create yours</a>
+        </p>
+      </div>
+
+    </form>
+  </div>
+</section>
